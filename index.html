@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090711">
+<title>ISM VPN — Beyond Limits</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#090711;color:#fff;
+ font-family:Arial,sans-serif;
+ min-height:100vh;overflow-x:hidden
+}
+header{
+ height:75px;padding:0 7%;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid #ffffff12;
+ position:relative;z-index:2
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px}
+.logo span{color:#a76aff}
+nav{display:flex;gap:25px}
+nav a{color:#aaa;text-decoration:none;font-size:13px}
+nav a:hover{color:#c49aff}
+.hero{
+ min-height:650px;padding:75px 7%;
+ display:flex;align-items:center;
+ justify-content:space-between;gap:30px;
+ position:relative;overflow:hidden
+}
+.hero:before{
+ content:"";position:absolute;width:550px;height:550px;
+ right:4%;top:40px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#e0c3ff 0%,#a56aff 12%,#6331b5 35%,#241044 62%,#080611 75%);
+ box-shadow:0 0 100px #873aff55, inset -35px -25px 65px #08040e;
+}
+.hero:after{
+ content:"";position:absolute;width:650px;height:130px;
+ right:0;top:270px;border:2px solid #c59aff55;
+ border-radius:50%;transform:rotate(-25deg);
+}
+.content{position:relative;z-index:1;max-width:570px}
+.tag{
+ color:#c49aff;font-size:12px;letter-spacing:3px;
+ margin-bottom:25px
+}
+h1{font-size:clamp(43px,7vw,76px);line-height:1.04}
+h1 span{color:#ad78ff}
+.description{
+ color:#aaa;line-height:1.8;
+ margin:25px 0 30px;max-width:450px
+}
+.btn{
+ display:inline-block;padding:16px 27px;
+ background:linear-gradient(100deg,#873cff,#bd72ff);
+ border:0;border-radius:9px;color:white;
+ font-weight:bold;text-decoration:none;
+ cursor:pointer;box-shadow:0 5px 30px #853cff55
+}
+.btn:hover{filter:brightness(1.15)}
+.features{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:15px;padding:30px 7% 75px
+}
+.feature{
+ background:#151120;border:1px solid #ffffff12;
+ border-radius:15px;padding:25px
+}
+.feature .icon{font-size:28px;margin-bottom:15px}
+.feature h3{margin-bottom:10px;font-size:17px}
+.feature p{font-size:13px;line-height:1.6;color:#999}
+.server{
+ max-width:650px;margin:0 auto 80px;padding:30px;
+ background:#151120;border:1px solid #ffffff18;
+ border-radius:18px;text-align:center
+}
+.server h2{margin-bottom:20px}
+select{
+ width:100%;padding:15px;background:#0d0a17;
+ color:white;border:1px solid #44315e;
+ border-radius:9px;margin-bottom:20px
+}
+.status{color:#aaa;font-size:13px;margin-top:18px}
+footer{
+ border-top:1px solid #ffffff12;
+ padding:25px;text-align:center;
+ color:#777;font-size:12px
+}
+@media(max-width:700px){
+ nav{gap:12px}nav a{font-size:11px}
+ .hero{min-height:680px;align-items:flex-start;padding-top:65px}
+ .hero:before{width:300px;height:300px;top:340px;right:5%}
+ .hero:after{width:360px;top:470px;right:-30%}
+ .features{grid-template-columns:1fr}
+ .server{margin:0 6% 60px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">ISM<span> VPN</span></div>
+ <nav>
+  <a href="#features">Преимущества</a>
+  <a href="#servers">Серверы</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div class="content">
+  <div class="tag">THE NEXT GENERATION VPN</div>
+  <h1>Твой мир.<br>Твои правила.<br><span>Без границ.</span></h1>
+  <p class="description">
+   ISM VPN — новый взгляд на свободу в интернете.
+   Современный дизайн, приватность и доступ
+   к цифровому миру.
+  </p>
+  <a href="#servers" class="btn">Открыть ISM VPN →</a>
+ </div>
+</section>
+
+<section class="features" id="features">
+ <div class="feature">
+  <div class="icon">🛡️</div>
+  <h3>Приватность</h3>
+  <p>Концепция безопасного и приватного доступа в интернет.</p>
+ </div>
+ <div class="feature">
+  <div class="icon">🌍</div>
+  <h3>Весь мир</h3>
+  <p>Планируемая сеть серверов в разных странах.</p>
+ </div>
+ <div class="feature">
+  <div class="icon">⚡</div>
+  <h3>Скорость</h3>
+  <p>Наша цель — быстрый и удобный VPN-сервис.</p>
+ </div>
+</section>
+
+<section class="server" id="servers">
+ <h2>Выбери свою локацию</h2>
+ <select id="location">
+  <option>🇩🇪 Германия</option>
+  <option>🇳🇱 Нидерланды</option>
+  <option>🇺🇸 США</option>
+  <option>🇯🇵 Япония</option>
+  <option>🇫🇷 Франция</option>
+ </select>
+ <button class="btn" onclick="connect()">Подключиться</button>
+ <p class="status" id="status">● Демонстрационный режим</p>
+</section>
+
+<footer>
+ ISM VPN © 2026 — Beyond Limits.
+ <br><br>Демонстрационный интерфейс. Реальное VPN-подключение пока не настроено.
+</footer>
+
+<script>
+function connect(){
+ const country=document.getElementById('location').value;
+ const status=document.getElementById('status');
+ status.textContent='Выбрана локация: '+country+
+ '. Реальный сервер пока не подключён.';
+}
+</script>
+
+</body>
+</html>
