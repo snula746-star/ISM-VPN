@@ -11,6 +11,12 @@
   "cases": 20,
   "active": true,
   "oncePerDevice": true
+    },
+    {
+  "code": "200",
+  "cases": 200,
+  "active": true,
+  "oncePerDevice": true
     }
   ]
 }
