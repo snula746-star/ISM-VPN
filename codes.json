@@ -1,7 +1,7 @@
 {
   "codes": [
     {
-      "code": "ISMAG",
+      "code": "VPN",
       "cases": 10,
       "active": true,
       "oncePerDevice": true
