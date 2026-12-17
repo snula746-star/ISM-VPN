@@ -5,12 +5,6 @@
       "cases": 10,
       "active": true,
       "oncePerDevice": true
-    },
-    {
-  "code": "2026",
-  "cases": 20,
-  "active": true,
-  "oncePerDevice": true
     }
   ]
 }
