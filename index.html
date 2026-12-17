@@ -447,19 +447,30 @@ function showRewardView(view){
 document.querySelectorAll('[data-reward-target]').forEach(btn=>btn.addEventListener('click',()=>showRewardView(btn.dataset.rewardTarget)));
 document.querySelectorAll('[data-reward-back]').forEach(btn=>btn.addEventListener('click',()=>showRewardView('hub')));
 document.querySelectorAll('[data-bottom-page]').forEach(btn=>btn.addEventListener('click',()=>go(btn.dataset.bottomPage)));
-const CASE_KEY='ismDemoCasesV1', PROMO_KEY='ismPromoISMAGUsedV1';
+const CASE_KEY='ismDemoCasesV1';
 function getCaseCount(){return Math.max(0,Number(localStorage.getItem(CASE_KEY)||0)||0)}
 function updateCaseCount(){const el=document.getElementById('ismCaseCount');if(el)el.textContent=getCaseCount()}
 updateCaseCount();
+async function loadPromoConfig(){
+ try{const response=await fetch('./promos/codes.json',{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();return Array.isArray(data.codes)?data.codes:[];}
+ catch(e){console.warn('Promo config unavailable',e);return null;}
+}
 document.getElementById('activateIsmPromo').addEventListener('click',async()=>{
  const input=document.getElementById('ismPromoInput'),msg=document.getElementById('promoMessage');
  const code=(input.value||'').trim().toUpperCase();
- const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code));
- const hash=Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,'0')).join('');
- if(hash!=='44b676cbe0949d0e2a8e68c7aca14cd21056585dae20d3473c789100ddee2791'){msg.textContent='Промокод не найден. Проверь написание.';msg.style.color='#ff91a7';return;}
- if(localStorage.getItem(PROMO_KEY)==='1'){msg.textContent='Этот промокод уже использован на этом устройстве.';msg.style.color='#ffcc8a';return;}
- localStorage.setItem(CASE_KEY,String(getCaseCount()+10));localStorage.setItem(PROMO_KEY,'1');updateCaseCount();
- msg.textContent='Бонус активирован. Кейсы добавлены.';msg.style.color='#75e6b5';input.value='';playTone('open');
+ if(!code){msg.textContent='Введи промокод.';msg.style.color='#ffcc8a';return;}
+ msg.textContent='Проверяем промокод…';msg.style.color='#d9bdff';
+ const codes=await loadPromoConfig();
+ if(codes===null){msg.textContent='Не удалось загрузить список промокодов. Попробуй позже.';msg.style.color='#ff91a7';return;}
+ const promo=codes.find(x=>x&&x.active!==false&&String(x.code||'').trim().toUpperCase()===code);
+ if(!promo){msg.textContent='Промокод не найден. Проверь написание.';msg.style.color='#ff91a7';return;}
+ const storageKey='ismPromoUsed_'+code;
+ if(promo.oncePerDevice!==false&&localStorage.getItem(storageKey)==='1'){msg.textContent='Этот промокод уже использован на этом устройстве.';msg.style.color='#ffcc8a';return;}
+ const cases=Math.max(0,Math.floor(Number(promo.cases)||0));
+ if(cases<1){msg.textContent='Для этого промокода не настроена награда.';msg.style.color='#ff91a7';return;}
+ localStorage.setItem(CASE_KEY,String(getCaseCount()+cases));
+ if(promo.oncePerDevice!==false)localStorage.setItem(storageKey,'1');
+ updateCaseCount();msg.textContent='Промокод активирован. Начислено кейсов: '+cases+'.';msg.style.color='#75e6b5';input.value='';playTone('open');
 });
 const PARTS_KEY='ismCollectionPartsV1', HISTORY_KEY='ismCaseHistoryV1';
 const partIds=()=>{try{return JSON.parse(localStorage.getItem(PARTS_KEY)||'[]')}catch(e){return []}};
