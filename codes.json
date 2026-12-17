@@ -7,12 +7,4 @@
       "oncePerDevice": true
     }
   ]
-{
-  "codes": [
-{
-  "code": "MAG",
-  "cases": 20,
-  "active": true,
-  "oncePerDevice": true
 }
-  ]
