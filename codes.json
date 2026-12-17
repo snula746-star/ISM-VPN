@@ -1,0 +1,10 @@
+{
+  "codes": [
+    {
+      "code": "ISMAG",
+      "cases": 10,
+      "active": true,
+      "oncePerDevice": true
+    }
+  ]
+}
